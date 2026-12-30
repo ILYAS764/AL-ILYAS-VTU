@@ -937,6 +937,25 @@ async function loadAdminBusinessOverview() {
     let pending = 0;
     let failed = 0;
 
+   // TODAY'S BUSINESS FIGURES
+
+let todayRevenue = 0;
+let todayProfit = 0;
+let todayTransactions = 0;
+
+const now = new Date();
+
+const todayStart = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate()
+);
+
+const tomorrowStart = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  now.getDate() + 1
+);
     allTransactions.forEach(function (transaction) {
 
       const status = String(
@@ -963,7 +982,22 @@ async function loadAdminBusinessOverview() {
 
         revenue += charge;
         profit += margin;
+        
+// CHECK TODAY'S SUCCESSFUL TRANSACTIONS
 
+const transactionDate = new Date(
+  transaction.created_at
+);
+
+if (
+  transaction.created_at &&
+  transactionDate >= todayStart &&
+  transactionDate < tomorrowStart
+) {
+  todayRevenue += charge;
+  todayProfit += margin;
+  todayTransactions++;
+}
         if (service === "data") {
           dataRevenue += charge;
           dataProfit += margin;
@@ -1003,6 +1037,17 @@ async function loadAdminBusinessOverview() {
     document.getElementById("adminTotalAgents").textContent =
       Number(agentsResult.count || 0).toLocaleString();
 
+    
+// UPDATE TODAY'S BUSINESS REPORT
+
+document.getElementById("adminTodayRevenue").textContent =
+  formatNaira(todayRevenue);
+
+document.getElementById("adminTodayProfit").textContent =
+  formatNaira(todayProfit);
+
+document.getElementById("adminTodayTransactions").textContent =
+  todayTransactions.toLocaleString();
 
     // DATA REPORT
 

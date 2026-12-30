@@ -3820,3 +3820,174 @@ textarea {
 }
 
 
+/* =====================================
+   AL-ILYAS VTU - ABOUT POLISH
+   ===================================== */
+
+.about-content {
+  grid-template-columns: .85fr 1.15fr;
+  gap: 75px;
+}
+
+.about-mark {
+  position: relative;
+  min-height: 340px;
+  border-radius: 26px;
+  background:
+    radial-gradient(circle at 80% 15%, rgba(16,185,129,.22), transparent 35%),
+    linear-gradient(145deg, #071B3A, #153D6D);
+  box-shadow: 0 22px 50px rgba(7,27,58,.15);
+  overflow: hidden;
+  transition: transform .3s ease;
+}
+
+.about-mark:hover {
+  transform: translateY(-5px);
+}
+
+.about-mark::after {
+  content: "AL-ILYAS VTU";
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: rgba(255,255,255,.75);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.about-text h2 {
+  font-size: clamp(28px, 4vw, 39px);
+  line-height: 1.25;
+  font-weight: 800;
+  margin: 15px 0 20px;
+}
+
+.about-text p {
+  color: #64748B;
+  font-size: 14px;
+  line-height: 1.9;
+  margin-bottom: 12px;
+}
+
+.about-points {
+  gap: 15px;
+  margin-top: 27px;
+  color: #087B5B;
+  font-size: 14px;
+}
+
+.about-points > * {
+  line-height: 1.7;
+}
+
+/* ABOUT RESPONSIVE */
+
+@media (max-width: 768px) {
+  .about-content {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .about-mark {
+    min-height: 240px;
+    font-size: 125px;
+    border-radius: 20px;
+  }
+
+  .about-text h2 {
+    font-size: 29px;
+  }
+}
+
+/* =====================================
+   AL-ILYAS VTU - HOW IT WORKS POLISH
+   ===================================== */
+
+.steps-section {
+  background:
+    linear-gradient(180deg, #F4F7FB 0%, #FFFFFF 100%);
+}
+
+.steps-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.step-card {
+  position: relative;
+  background: #FFFFFF;
+  padding: 35px 28px;
+  border-radius: 18px;
+  border: 1px solid #E5EAF1;
+  box-shadow: 0 8px 25px rgba(7,27,58,.04);
+  overflow: hidden;
+  transition: transform .3s ease,
+              box-shadow .3s ease,
+              border-color .3s ease;
+}
+
+.step-card::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -35px;
+  bottom: -35px;
+  border-radius: 50%;
+  background: rgba(16,185,129,.07);
+}
+
+.step-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(16,185,129,.5);
+  box-shadow: 0 18px 38px rgba(7,27,58,.09);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 58px;
+  height: 58px;
+  background: #E2F9F0;
+  color: #07986B;
+  border-radius: 16px;
+  font-size: 23px;
+  margin-bottom: 22px;
+}
+
+.step-card h3 {
+  color: var(--dark-blue);
+  font-size: 18px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.step-card p {
+  color: #64748B;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+/* HOW IT WORKS RESPONSIVE */
+
+@media (max-width: 768px) {
+  .steps-grid {
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+
+  .step-card {
+    padding: 27px 23px;
+  }
+
+  .step-number {
+    width: 52px;
+    height: 52px;
+    font-size: 21px;
+  }
+}
+

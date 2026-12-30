@@ -4490,3 +4490,149 @@ body.logged-in .public-only {
   background: #040F20;
   border-top: 1px solid rgba(16, 185, 129, 0.15);
 }
+
+/* =====================================
+   CUSTOMER DASHBOARD - PREMIUM DARK
+===================================== */
+
+.customer-dashboard {
+  background: transparent;
+}
+
+/* WELCOME */
+
+.dashboard-welcome h2 {
+  color: #FFFFFF;
+}
+
+.dashboard-welcome p,
+.dashboard-heading p,
+.customer-profile p {
+  color: #A5B4C8;
+}
+
+.account-status {
+  background: rgba(16, 185, 129, 0.13);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* WALLET */
+
+.wallet-panel {
+  background: linear-gradient(
+    125deg,
+    #102D55,
+    #123C50,
+    #071B3A
+  );
+
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.wallet-icon {
+  background: rgba(16, 185, 129, 0.12);
+}
+
+/* DASHBOARD HEADINGS */
+
+.dashboard-heading h3,
+.dashboard-info-card h3,
+.customer-profile h3 {
+  color: #FFFFFF;
+}
+
+.dashboard-heading a {
+  color: #10B981;
+}
+
+/* DASHBOARD SERVICES */
+
+.dashboard-service {
+  background: linear-gradient(
+    145deg,
+    #10233F,
+    #142B49
+  );
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.dashboard-service:hover {
+  background: #193858;
+  border-color: #10B981;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.10);
+}
+
+.dashboard-service strong {
+  color: #FFFFFF;
+}
+
+.dashboard-service small {
+  color: #A5B4C8;
+}
+
+/* TRANSACTIONS */
+
+.transaction-table {
+  background: #10233F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.empty-transactions > span {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+}
+
+.empty-transactions strong {
+  color: #FFFFFF;
+}
+
+.empty-transactions p {
+  color: #A5B4C8;
+}
+
+/* BOTTOM CARDS */
+
+.dashboard-info-card {
+  background: #10233F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.info-icon {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+}
+
+.dashboard-info-card p {
+  color: #A5B4C8;
+}
+
+.dashboard-info-card a {
+  color: #10B981;
+}
+
+/* PROFILE */
+
+.customer-profile {
+  background: #10233F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.profile-button {
+  background: #102D55;
+  color: #10B981;
+  border-color: #10B981;
+}
+
+.profile-button:hover {
+  background: #10B981;
+  color: #071B3A;
+}
+
+/* DASHBOARD MESSAGE */
+
+.dashboard-message {
+  color: #10B981;
+}

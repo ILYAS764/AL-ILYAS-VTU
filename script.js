@@ -942,8 +942,12 @@ async function loadAdminBusinessOverview() {
 let todayRevenue = 0;
 let todayProfit = 0;
 let todayTransactions = 0;
+    
+    // TODAY & MONTHLY BUSINESS FIGURES
 
 const now = new Date();
+
+// TODAY
 
 const todayStart = new Date(
   now.getFullYear(),
@@ -956,6 +960,26 @@ const tomorrowStart = new Date(
   now.getMonth(),
   now.getDate() + 1
 );
+
+// THIS MONTH
+
+const monthStart = new Date(
+  now.getFullYear(),
+  now.getMonth(),
+  1
+);
+
+const nextMonthStart = new Date(
+  now.getFullYear(),
+  now.getMonth() + 1,
+  1
+);
+
+// MONTHLY TOTALS
+
+let monthlyRevenue = 0;
+let monthlyProfit = 0;
+let monthlyTransactions = 0;
     allTransactions.forEach(function (transaction) {
 
       const status = String(

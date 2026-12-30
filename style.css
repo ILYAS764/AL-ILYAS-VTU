@@ -4636,3 +4636,243 @@ body.logged-in .public-only {
 .dashboard-message {
   color: #10B981;
 }
+/* =====================================
+   AGENT DASHBOARD - PREMIUM DARK THEME
+===================================== */
+
+.agent-dashboard {
+  background: transparent;
+}
+
+/* WELCOME */
+
+.agent-welcome h2 {
+  color: #FFFFFF;
+}
+
+.agent-welcome p,
+.agent-heading p,
+.agent-profile p {
+  color: #A5B4C8;
+}
+
+.agent-status {
+  background: rgba(16, 185, 129, 0.13);
+  color: #10B981;
+  border: 1px solid rgba(16, 185, 129, 0.25);
+}
+
+/* WALLET */
+
+.agent-wallet {
+  background: linear-gradient(
+    125deg,
+    #102D55,
+    #123C50,
+    #071B3A
+  );
+
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+/* SUMMARY CARDS */
+
+.agent-summary-card {
+  background: linear-gradient(
+    145deg,
+    #10233F,
+    #142B49
+  );
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.agent-summary-icon {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+}
+
+.agent-summary-card p {
+  color: #A5B4C8;
+}
+
+.agent-summary-card h3 {
+  color: #FFFFFF;
+}
+
+.agent-summary-card small {
+  color: #94A3B8;
+}
+
+/* HEADINGS */
+
+.agent-heading h3 {
+  color: #FFFFFF;
+}
+
+.agent-heading p {
+  color: #A5B4C8;
+}
+
+/* SERVICES */
+
+.agent-service {
+  background: linear-gradient(
+    145deg,
+    #10233F,
+    #142B49
+  );
+
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.agent-service:hover {
+  background: #193858;
+  border-color: #10B981;
+  box-shadow: 0 10px 25px rgba(16, 185, 129, 0.10);
+}
+
+.agent-service strong {
+  color: #FFFFFF;
+}
+
+.agent-service small {
+  color: #A5B4C8;
+}
+
+/* SERVICE ICONS */
+
+.agent-data {
+  color: #55B8FF;
+  background: rgba(85, 184, 255, 0.12);
+}
+
+.agent-airtime {
+  color: #10B981;
+  background: rgba(16, 185, 129, 0.12);
+}
+
+.agent-power {
+  color: #F5C45E;
+  background: rgba(245, 196, 94, 0.12);
+}
+
+.agent-tv {
+  color: #B69AFF;
+  background: rgba(182, 154, 255, 0.12);
+}
+
+/* CUSTOMER SALES */
+
+.agent-sales-box,
+.agent-pricing-box {
+  background: #10233F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.agent-customer-form label {
+  color: #FFFFFF;
+}
+
+.agent-customer-form input {
+  background: #091A30;
+  color: #FFFFFF;
+  border: 1px solid #294362;
+}
+
+.agent-customer-form input::placeholder {
+  color: #94A3B8;
+}
+
+/* AGENT PRICING */
+
+.agent-pricing-content {
+  background: rgba(16, 185, 129, 0.09);
+  border: 1px solid rgba(16, 185, 129, 0.15);
+}
+
+.agent-pricing-content strong {
+  color: #FFFFFF;
+}
+
+.agent-pricing-content p {
+  color: #A5B4C8;
+}
+
+/* TRANSACTIONS */
+
+.agent-transaction-heading a {
+  color: #10B981;
+}
+
+.agent-transactions {
+  background: #10233F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.agent-empty > span {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+}
+
+.agent-empty strong {
+  color: #FFFFFF;
+}
+
+.agent-empty p {
+  color: #A5B4C8;
+}
+
+/* BOTTOM CARDS */
+
+.agent-info-card {
+  background: #10233F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.agent-info-card > span {
+  background: rgba(16, 185, 129, 0.12);
+  color: #10B981;
+}
+
+.agent-info-card h3 {
+  color: #FFFFFF;
+}
+
+.agent-info-card p {
+  color: #A5B4C8;
+}
+
+.agent-info-card a,
+.agent-info-card button {
+  color: #10B981;
+}
+
+/* PROFILE */
+
+.agent-profile {
+  background: #10233F;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.agent-profile h3 {
+  color: #FFFFFF;
+}
+
+.agent-profile button {
+  background: #102D55;
+  color: #10B981;
+  border-color: #10B981;
+}
+
+.agent-profile button:hover {
+  background: #10B981;
+  color: #071B3A;
+}
+
+/* DASHBOARD MESSAGE */
+
+.agent-dashboard-message {
+  color: #10B981;
+}

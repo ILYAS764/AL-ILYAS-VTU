@@ -1022,6 +1022,18 @@ if (
   todayProfit += margin;
   todayTransactions++;
 }
+        // CHECK THIS MONTH'S SUCCESSFUL TRANSACTIONS
+
+if (
+  transaction.created_at &&
+  transactionDate >= monthStart &&
+  transactionDate < nextMonthStart
+) {
+  monthlyRevenue += charge;
+  monthlyProfit += margin;
+  monthlyTransactions++;
+}
+        
         if (service === "data") {
           dataRevenue += charge;
           dataProfit += margin;
@@ -1072,6 +1084,17 @@ document.getElementById("adminTodayProfit").textContent =
 
 document.getElementById("adminTodayTransactions").textContent =
   todayTransactions.toLocaleString();
+
+    // UPDATE MONTHLY BUSINESS REPORT
+
+document.getElementById("adminMonthlyRevenue").textContent =
+  formatNaira(monthlyRevenue);
+
+document.getElementById("adminMonthlyProfit").textContent =
+  formatNaira(monthlyProfit);
+
+document.getElementById("adminMonthlyTransactions").textContent =
+  monthlyTransactions.toLocaleString();
 
     // DATA REPORT
 

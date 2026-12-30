@@ -4308,3 +4308,9 @@ textarea {
 #adminDashboard {
   display: none;
 }
+
+/* HIDE PUBLIC WEBSITE AFTER LOGIN */
+
+body.logged-in .public-only {
+  display: none !important;
+}

@@ -4298,3 +4298,13 @@ textarea {
   }
 }
 
+/* =====================================
+   HIDE ALL PRIVATE DASHBOARDS
+   UNTIL SUCCESSFUL LOGIN
+===================================== */
+
+#customerDashboard,
+#agentDashboard,
+#adminDashboard {
+  display: none;
+}

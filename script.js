@@ -386,7 +386,15 @@ if (loginForm) {
 if (!dashboardLoaded) {
   return;
 }
+      
+// HIDE PUBLIC HOMEPAGE AFTER SUCCESSFUL LOGIN
+document.body.classList.add("logged-in");
 
+window.scrollTo({
+  top: 0,
+  behavior: "smooth"
+});
+      
       message.style.color = "#087B5B";
       message.textContent = "Login successful! Welcome back.";
 
@@ -1897,122 +1905,101 @@ if (languageToggle) {
 
 
 // =====================================
-// UNIVERSAL CUSTOMER LOGOUT
+// UNIVERSAL LOGOUT
+// CUSTOMER, AGENT & ADMIN
 // =====================================
 
+async function performLogout(button, role) {
+
+  if (button) {
+    button.disabled = true;
+    button.textContent = "Logging out...";
+  }
+
+  try {
+
+    const { error } =
+      await supabaseClient.auth.signOut();
+
+    if (error) throw error;
+
+    // HIDE ALL PRIVATE DASHBOARDS
+    hideAllDashboards();
+
+    // RESTORE PUBLIC HOMEPAGE
+    document.body.classList.remove("logged-in");
+
+    // SHOW LOGIN SECTION
+    const loginSection =
+      document.getElementById("login");
+
+    if (loginSection) {
+      loginSection.style.display = "block";
+
+      loginSection.scrollIntoView({
+        behavior: "smooth"
+      });
+    }
+
+    // SUCCESS MESSAGE
+    const loginMessage =
+      document.getElementById("loginMessage");
+
+    if (loginMessage) {
+      loginMessage.style.color = "#087B5B";
+      loginMessage.textContent =
+        "You have successfully logged out.";
+    }
+
+    console.log(role + " logged out successfully.");
+
+  } catch (error) {
+
+    console.error("Logout error:", error);
+
+    alert("Logout failed. Please try again.");
+
+  } finally {
+
+    if (button) {
+      button.disabled = false;
+      button.textContent = "Logout";
+    }
+
+  }
+
+}
+
+
+// CUSTOMER LOGOUT
 const customerLogout =
   document.getElementById("customerLogout");
 
 if (customerLogout) {
-
-  customerLogout.addEventListener("click", async function () {
-
-    customerLogout.disabled = true;
-    customerLogout.textContent = "Logging out...";
-
-    try {
-
-      const { error } =
-        await supabaseClient.auth.signOut();
-
-      if (error) throw error;
-
-      hideAllDashboards();
-
-      const loginSection =
-        document.getElementById("login");
-
-      if (loginSection) {
-        loginSection.style.display = "block";
-
-        loginSection.scrollIntoView({
-          behavior: "smooth"
-        });
-      }
-
-      const loginMessage =
-        document.getElementById("loginMessage");
-
-      if (loginMessage) {
-        loginMessage.style.color = "#087B5B";
-        loginMessage.textContent =
-          "You have successfully logged out.";
-      }
-
-    } catch (error) {
-
-      console.error("Logout error:", error);
-
-      alert("Logout failed. Please try again.");
-
-    } finally {
-
-      customerLogout.disabled = false;
-      customerLogout.textContent = "Logout";
-
-    }
-
+  customerLogout.addEventListener("click", function () {
+    performLogout(customerLogout, "Customer");
   });
-
 }
 
+
+// AGENT LOGOUT
+const agentLogout =
+  document.getElementById("agentLogout");
+
+if (agentLogout) {
+  agentLogout.addEventListener("click", function () {
+    performLogout(agentLogout, "Agent");
+  });
+}
 
 
 // ADMIN LOGOUT
-const adminLogout = document.getElementById("adminLogout");
+const adminLogout =
+  document.getElementById("adminLogout");
 
 if (adminLogout) {
-  adminLogout.addEventListener("click", async () => {
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-      const message = document.getElementById("adminDashboardMessage");
-
-      if (message) {
-        message.textContent = "Logout failed. Please try again.";
-      }
-
-      return;
-    }
-
-    hideAllDashboards();
-
-    const loginSection = document.getElementById("login");
-
-    if (loginSection) {
-      loginSection.style.display = "block";
-    }
-
-    window.location.hash = "login";
-  });
-}
-
-// AGENT LOGOUT
-const agentLogout = document.getElementById("agentLogout");
-
-if (agentLogout) {
-  agentLogout.addEventListener("click", async () => {
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-      const message = document.getElementById("agentDashboardMessage");
-
-      if (message) {
-        message.textContent = "Logout failed. Please try again.";
-      }
-
-      return;
-    }
-
-    hideAllDashboards();
-
-    const loginSection = document.getElementById("login");
-
-    if (loginSection) {
-      loginSection.style.display = "block";
-    }
-
-    window.location.hash = "login";
+  adminLogout.addEventListener("click", function () {
+    performLogout(adminLogout, "Admin");
   });
 }
 

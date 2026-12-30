@@ -919,9 +919,19 @@ async function loadAdminBusinessOverview() {
       start += batchSize;
     }
 
+   
+    // =====================================
     // CALCULATE BUSINESS FIGURES
+    // =====================================
+
     let revenue = 0;
     let profit = 0;
+
+    let dataRevenue = 0;
+    let dataProfit = 0;
+
+    let airtimeRevenue = 0;
+    let airtimeProfit = 0;
 
     let successful = 0;
     let pending = 0;
@@ -933,33 +943,54 @@ async function loadAdminBusinessOverview() {
         transaction.status || ""
       ).toLowerCase();
 
+      const service = String(
+        transaction.service_type || ""
+      ).toLowerCase();
+
       if (status === "successful") {
 
         successful++;
 
-        revenue += Number(
+        const charge = Number(
           transaction.actual_charge ??
           transaction.amount ??
           0
         );
 
-        profit += Number(
+        const margin = Number(
           transaction.company_gross_margin || 0
         );
 
-      } else if (status === "pending") {
+        revenue += charge;
+        profit += margin;
 
+        if (service === "data") {
+          dataRevenue += charge;
+          dataProfit += margin;
+        }
+
+        else if (service === "airtime") {
+          airtimeRevenue += charge;
+          airtimeProfit += margin;
+        }
+
+      }
+
+      else if (status === "pending") {
         pending++;
+      }
 
-      } else if (status === "failed") {
-
+      else if (status === "failed") {
         failed++;
-
       }
 
     });
 
+
+    // =====================================
     // UPDATE BUSINESS OVERVIEW
+    // =====================================
+
     document.getElementById("adminTotalRevenue").textContent =
       formatNaira(revenue);
 
@@ -972,7 +1003,27 @@ async function loadAdminBusinessOverview() {
     document.getElementById("adminTotalAgents").textContent =
       Number(agentsResult.count || 0).toLocaleString();
 
-    // UPDATE TRANSACTION SUMMARY
+
+    // DATA REPORT
+
+    document.getElementById("adminDataRevenue").textContent =
+      formatNaira(dataRevenue);
+
+    document.getElementById("adminDataProfit").textContent =
+      formatNaira(dataProfit);
+
+
+    // AIRTIME REPORT
+
+    document.getElementById("adminAirtimeRevenue").textContent =
+      formatNaira(airtimeRevenue);
+
+    document.getElementById("adminAirtimeProfit").textContent =
+      formatNaira(airtimeProfit);
+
+
+    // TRANSACTION SUMMARY
+
     document.getElementById("adminSuccessfulTransactions").textContent =
       successful.toLocaleString();
 

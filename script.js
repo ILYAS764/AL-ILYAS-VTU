@@ -8132,8 +8132,6 @@ async function createTransactionPin(role) {
       error.details ||
       error.hint ||
       "Unknown Supabase error.";
-
-  } finally {
     
   } finally {
 

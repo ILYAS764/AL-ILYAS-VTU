@@ -4876,3 +4876,221 @@ body.logged-in .public-only {
 .agent-dashboard-message {
   color: #10B981;
 }
+
+/* =========================================
+   ADMIN DASHBOARD - PREMIUM DARK THEME
+========================================= */
+
+#adminDashboard {
+  background: transparent;
+  color: #E5EDF7;
+}
+
+/* WELCOME */
+
+#adminDashboard .admin-welcome {
+  background: linear-gradient(125deg, #102D55, #123C50, #071B3A);
+  border: 1px solid rgba(16,185,129,.25);
+  box-shadow: 0 15px 35px rgba(0,0,0,.25);
+}
+
+#adminDashboard .admin-label {
+  color: #10B981;
+}
+
+#adminDashboard .admin-welcome h2 {
+  color: #FFFFFF;
+}
+
+#adminDashboard .admin-welcome p {
+  color: #A5B4C8;
+}
+
+#adminDashboard .admin-status {
+  background: rgba(16,185,129,.13);
+  color: #10B981;
+  border-color: rgba(16,185,129,.25);
+}
+
+/* SECTION HEADINGS */
+
+#adminDashboard .admin-section-heading h3 {
+  color: #FFFFFF;
+}
+
+#adminDashboard .admin-section-heading p {
+  color: #A5B4C8;
+}
+
+/* BUSINESS OVERVIEW */
+
+#adminDashboard .admin-stat-card {
+  background: linear-gradient(145deg,#10233F,#142B49);
+  border: 1px solid rgba(148,163,184,.18);
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+}
+
+#adminDashboard .admin-stat-card:hover {
+  border-color: rgba(16,185,129,.45);
+  box-shadow: 0 12px 25px rgba(0,0,0,.25);
+}
+
+#adminDashboard .admin-stat-icon {
+  background: rgba(16,185,129,.12);
+  color: #10B981;
+}
+
+#adminDashboard .admin-stat-card p {
+  color: #A5B4C8;
+}
+
+#adminDashboard .admin-stat-card h3 {
+  color: #FFFFFF;
+}
+
+#adminDashboard .admin-stat-card small {
+  color: #94A3B8;
+}
+
+/* MANAGEMENT CENTER */
+
+#adminDashboard .admin-management-grid button {
+  background: linear-gradient(145deg,#10233F,#142B49);
+  border: 1px solid rgba(148,163,184,.18);
+  color: #FFFFFF;
+}
+
+#adminDashboard .admin-management-grid button:hover {
+  background: #193858;
+  border-color: #10B981;
+  box-shadow: 0 10px 24px rgba(16,185,129,.10);
+}
+
+#adminDashboard .admin-management-grid button span {
+  background: rgba(16,185,129,.12);
+  color: #10B981;
+}
+
+#adminDashboard .admin-management-grid button strong {
+  color: #FFFFFF;
+}
+
+#adminDashboard .admin-management-grid button small {
+  color: #A5B4C8;
+}
+
+/* SETTINGS */
+
+#adminDashboard .admin-settings-grid {
+  background: #10233F;
+  border: 1px solid rgba(148,163,184,.18);
+}
+
+#adminDashboard .admin-settings-grid button {
+  background: #102D55;
+  color: #FFFFFF;
+  border: 1px solid rgba(148,163,184,.15);
+}
+
+#adminDashboard .admin-settings-grid button:hover {
+  background: #10B981;
+  color: #071B3A;
+}
+
+#adminDashboard .admin-settings-grid select,
+#adminDashboard .admin-settings-grid input {
+  background: #091A30;
+  color: #FFFFFF;
+  border: 1px solid #294362;
+}
+
+#adminDashboard .admin-settings-grid select:focus,
+#adminDashboard .admin-settings-grid input:focus {
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16,185,129,.10);
+}
+
+/* TRANSACTION SUMMARY */
+
+#adminDashboard .admin-transaction-summary > div {
+  background: linear-gradient(145deg,#10233F,#142B49);
+  border: 1px solid rgba(148,163,184,.18);
+}
+
+#adminDashboard .admin-transaction-summary p {
+  color: #A5B4C8;
+}
+
+#adminDashboard .admin-transaction-summary h3 {
+  color: #FFFFFF;
+}
+
+/* ADMIN TABLES */
+
+#adminDashboard .admin-table-box {
+  background: #10233F;
+  border: 1px solid rgba(148,163,184,.18);
+  box-shadow: 0 8px 22px rgba(0,0,0,.18);
+}
+
+#adminDashboard .admin-table {
+  background: #10233F;
+}
+
+#adminDashboard .admin-table th {
+  background: #193858;
+  color: #DCE7F5;
+  border-bottom: 1px solid #294362;
+}
+
+#adminDashboard .admin-table td {
+  background: #10233F;
+  color: #DCE7F5;
+  border-bottom: 1px solid rgba(148,163,184,.15);
+}
+
+#adminDashboard .admin-table tbody tr:hover td {
+  background: #162D4D;
+}
+
+#adminDashboard .admin-empty {
+  color: #A5B4C8 !important;
+}
+
+/* ADMIN MESSAGES */
+
+#adminDashboard .admin-dashboard-message {
+  background: rgba(16,185,129,.12);
+  color: #10B981;
+  border: 1px solid rgba(16,185,129,.20);
+}
+
+/* ADMIN PROFILE */
+
+#adminDashboard .admin-profile {
+  background: #10233F;
+  border: 1px solid rgba(148,163,184,.18);
+}
+
+#adminDashboard .admin-profile h3 {
+  color: #FFFFFF;
+}
+
+#adminDashboard .admin-profile .profile-button {
+  background: rgba(239,68,68,.13);
+  color: #F87171;
+  border: 1px solid rgba(239,68,68,.25);
+}
+
+#adminDashboard .admin-profile .profile-button:hover {
+  background: #DC2626;
+  color: #FFFFFF;
+}
+
+/* MOBILE TABLE */
+
+@media (max-width: 520px) {
+  #adminDashboard .admin-table-box {
+    background: #10233F;
+  }
+}

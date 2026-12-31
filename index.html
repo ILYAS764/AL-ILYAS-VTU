@@ -537,6 +537,65 @@
     <p class="dashboard-message" id="dashboardMessage" aria-live="polite"></p>
 
   </div>
+  
+  <!-- CUSTOMER TRANSACTION PIN SETTINGS -->
+
+<div class="data-purchase-box" id="customerTransactionPinSection">
+
+  <div class="dashboard-heading">
+    <div>
+      <h3>Transaction PIN Security</h3>
+      <p>Protect your Data and Airtime purchases with a 4-digit PIN.</p>
+    </div>
+  </div>
+
+  <div class="data-purchase-form">
+
+    <label for="customerTransactionPin">
+      Create 4-Digit Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="customerTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      pattern="[0-9]{4}"
+      autocomplete="new-password"
+      placeholder="Enter 4-digit PIN"
+    >
+
+    <label for="customerConfirmTransactionPin">
+      Confirm Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="customerConfirmTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      pattern="[0-9]{4}"
+      autocomplete="new-password"
+      placeholder="Confirm 4-digit PIN"
+    >
+
+    <button
+      type="button"
+      id="customerCreateTransactionPinButton"
+    >
+      Create Transaction PIN
+    </button>
+
+    <p
+      id="customerTransactionPinMessage"
+      aria-live="polite"
+    ></p>
+
+  </div>
+
+</div>
+
+<!-- END CUSTOMER TRANSACTION PIN SETTINGS -->
 </section>
 <!-- END CUSTOMER DASHBOARD -->
  
@@ -763,6 +822,65 @@
     Close Profile
   </button>
 </div>
+    
+   <!-- AGENT TRANSACTION PIN SETTINGS -->
+
+<div class="data-purchase-box" id="agentTransactionPinSection">
+
+  <div class="agent-heading">
+    <div>
+      <h3>Transaction PIN Security</h3>
+      <p>Protect your Data and Airtime purchases with a 4-digit PIN.</p>
+    </div>
+  </div>
+
+  <div class="data-purchase-form">
+
+    <label for="agentTransactionPin">
+      Create 4-Digit Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="agentTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      pattern="[0-9]{4}"
+      autocomplete="new-password"
+      placeholder="Enter 4-digit PIN"
+    >
+
+    <label for="agentConfirmTransactionPin">
+      Confirm Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="agentConfirmTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      pattern="[0-9]{4}"
+      autocomplete="new-password"
+      placeholder="Confirm 4-digit PIN"
+    >
+
+    <button
+      type="button"
+      id="agentCreateTransactionPinButton"
+    >
+      Create Transaction PIN
+    </button>
+
+    <p
+      id="agentTransactionPinMessage"
+      aria-live="polite"
+    ></p>
+
+  </div>
+
+</div>
+
+<!-- END AGENT TRANSACTION PIN SETTINGS -->
     
 <p id="agentDashboardMessage" class="agent-dashboard-message" aria-live="polite"></p>
     <div id="agentNotificationsPanel" style="display:none;">

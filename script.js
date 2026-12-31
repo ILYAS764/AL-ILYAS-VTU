@@ -7948,3 +7948,123 @@ window.addEventListener("load", function () {
 
   updateOnlineStatus();
 });
+
+// =====================================
+// CREATE CUSTOMER AND AGENT TRANSACTION PIN
+// =====================================
+
+async function createTransactionPin(role) {
+
+  const isCustomer = role === "customer";
+
+  const pinInput = document.getElementById(
+    isCustomer ? "customerTransactionPin" : "agentTransactionPin"
+  );
+
+  const confirmInput = document.getElementById(
+    isCustomer ? "customerConfirmTransactionPin" : "agentConfirmTransactionPin"
+  );
+
+  const button = document.getElementById(
+    isCustomer
+      ? "customerCreateTransactionPinButton"
+      : "agentCreateTransactionPinButton"
+  );
+
+  const message = document.getElementById(
+    isCustomer
+      ? "customerTransactionPinMessage"
+      : "agentTransactionPinMessage"
+  );
+
+  if (!pinInput || !confirmInput || !button || !message) return;
+
+  const pin = pinInput.value.trim();
+  const confirmPin = confirmInput.value.trim();
+
+  message.style.color = "#DC2626";
+
+  if (!/^[0-9]{4}$/.test(pin)) {
+    message.textContent = "Please enter exactly 4 digits.";
+    return;
+  }
+
+  if (pin !== confirmPin) {
+    message.textContent = "Transaction PINs do not match.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Creating PIN...";
+
+  try {
+
+    const { data, error } = await supabaseClient.rpc(
+      "set_transaction_pin",
+      {
+        p_pin: pin
+      }
+    );
+
+    if (error) throw error;
+
+    if (data && data.success === true) {
+
+      message.style.color = "#087B5B";
+      message.textContent =
+        "Your Transaction PIN has been created successfully.";
+
+      pinInput.value = "";
+      confirmInput.value = "";
+
+      button.textContent = "PIN Created";
+
+      return;
+    }
+
+    throw new Error(
+      data?.message || "Unable to create Transaction PIN."
+    );
+
+  } catch (error) {
+
+    console.error("Transaction PIN creation error:", error);
+
+    const errorText = (error.message || "").toLowerCase();
+
+    if (
+      errorText.includes("already") ||
+      errorText.includes("exists")
+    ) {
+      message.textContent =
+        "A Transaction PIN already exists for this account.";
+    } else {
+      message.textContent =
+        "Unable to create your Transaction PIN. Please try again.";
+    }
+
+  } finally {
+
+    if (button.textContent !== "PIN Created") {
+      button.disabled = false;
+      button.textContent = "Create Transaction PIN";
+    }
+
+  }
+}
+
+
+// CUSTOMER PIN BUTTON
+document
+  .getElementById("customerCreateTransactionPinButton")
+  ?.addEventListener("click", function () {
+    createTransactionPin("customer");
+  });
+
+
+// AGENT PIN BUTTON
+document
+  .getElementById("agentCreateTransactionPinButton")
+  ?.addEventListener("click", function () {
+    createTransactionPin("agent");
+  });

@@ -611,9 +611,12 @@ async function loadCustomerDashboard(user) {
       dashboardMessage.textContent = "";
     }
 
-    // Load customer's own transaction history
-    await loadCustomerTransactionHistory(user.id);
+  // Load customer's own transaction history
+await loadCustomerTransactionHistory(user.id);
 
+// Load customer's Transaction PIN status
+await loadTransactionPinStatus("customer");
+    
     console.log("Customer dashboard loaded.");
 
     return true;
@@ -828,14 +831,17 @@ async function loadAgentDashboard(user, profile) {
   }
 
   // =====================================
-  // SHOW AGENT DASHBOARD
-  // =====================================
+// SHOW AGENT DASHBOARD
+// =====================================
 
-  dashboard.style.display = "block";
+dashboard.style.display = "block";
 
-  if (loginSection) {
-    loginSection.style.display = "none";
-  }
+if (loginSection) {
+  loginSection.style.display = "none";
+}
+
+// Load agent's Transaction PIN status
+await loadTransactionPinStatus("agent");
 
   console.log("Agent dashboard loaded with real Supabase data.");
 
@@ -2595,9 +2601,10 @@ if (applyBulkPricesButton) {
   // Purchase safety state
   let purchaseLocked = true;
   let purchaseSafetyCheckPassed = false;
-  let processingPurchase = false;
-  let pendingReference = "";
-
+ let processingPurchase = false;
+let pendingReference = "";
+let pendingDataReference = "";
+  
   const customerButton = document.getElementById(
     "customerBuyDataButton"
   );
@@ -3272,11 +3279,27 @@ if (
       `Amount: ${formatDataPrice(plan.price)}\n\n` +
       `Continue?`
     );
+    
+if (!confirmed) return;
 
-    if (!confirmed) return;
+// STEP: LOCK PURCHASE BUTTONS BEFORE PIN REQUEST
+processingPurchase = true;
+updatePurchaseButtons();
 
-    processingPurchase = true;
-    updatePurchaseButtons();
+// STEP: REQUEST TRANSACTION PIN
+const transactionPin = await requestTransactionPin(role);
+
+if (!transactionPin) {
+  processingPurchase = false;
+  updatePurchaseButtons();
+
+  showDataMessage(
+    messageId,
+    "Purchase cancelled. Transaction PIN was not entered.",
+    true
+  );
+  return;
+}
 
     let transactionCreated = false;
     let transactionReference = "";
@@ -3288,17 +3311,18 @@ if (
 
     try {
       
-      // STEP 1: Create transaction and debit wallet.
+           // STEP 1: Create transaction and debit wallet.
       const reference = generateDataReference();
 
       const { data: createdData, error: createError } =
         await supabaseClient.rpc(
-          "create_data_purchase",
+          "create_data_purchase_with_pin",
           {
             p_plan_id: plan.id,
             p_customer_phone: phone,
             p_purchase_for: purchaseFor,
-            p_reference: reference
+            p_reference: reference,
+            p_pin: transactionPin
           }
         );
 
@@ -3310,16 +3334,41 @@ if (
         ? createdData[0]
         : createdData;
 
-      if (
-        !created ||
-        !created.result_transaction_id
-      ) {
+      // Handle Transaction PIN errors before checking transaction ID.
+      if (created?.result_status === "pin_invalid") {
+        showDataMessage(
+          messageId,
+          "Incorrect Transaction PIN. Please try again.",
+          true
+        );
+        return;
+      }
+
+      if (created?.result_status === "pin_locked") {
+        showDataMessage(
+          messageId,
+          "Transaction PIN is locked. Please wait 15 minutes before trying again.",
+          true
+        );
+        return;
+      }
+
+      if (created?.result_status === "pin_not_set") {
+        showDataMessage(
+          messageId,
+          "Please create your Transaction PIN before making purchases.",
+          true
+        );
+        return;
+      }
+
+      if (!created || !created.result_transaction_id) {
         throw new Error(
           created?.result_message ||
           "Transaction could not be created."
         );
       }
-
+      
       const transactionId =
         created.result_transaction_id;
 
@@ -4108,37 +4157,85 @@ async function recoverUnsentAirtimePurchase() {
       "Airtime price set by the Admin.\n\nContinue?"
     );
 
-    if (!confirmed) return;
+   if (!confirmed) return;
 
-    processing = true;
-    updateButtons();
+// STEP: LOCK PURCHASE BUTTONS BEFORE PIN REQUEST
+processing = true;
+updateButtons();
 
+// STEP: REQUEST TRANSACTION PIN
+const transactionPin = await requestTransactionPin(role);
+
+if (!transactionPin) {
+  processing = false;
+  updateButtons();
+
+  showMessage(
+    role,
+    "Purchase cancelled. Transaction PIN was not entered.",
+    true
+  );
+  return;
+}
+    
     let transactionCreated = false;
     let transactionReference = "";
 
     showMessage(role, "Creating your Airtime transaction...");
 
     try {
-      // STEP 1: Create transaction and debit wallet.
+      
+           // STEP 1: Create transaction and debit wallet.
       const reference = generateReference();
 
       const { data: createdData, error: createError } =
         await supabaseClient.rpc(
-          "create_airtime_purchase",
+          "create_airtime_purchase_with_pin",
           {
             p_network: network,
             p_amount: amount,
             p_customer_phone: phone,
             p_purchase_for: purchaseFor,
-            p_reference: reference
+            p_reference: reference,
+            p_pin: transactionPin
           }
         );
 
-      if (createError) throw createError;
+      if (createError) {
+        throw createError;
+      }
 
       const created = Array.isArray(createdData)
         ? createdData[0]
         : createdData;
+
+      // Handle Transaction PIN errors.
+      if (created?.result_status === "pin_invalid") {
+        showMessage(
+          role,
+          "Incorrect Transaction PIN. Please try again.",
+          true
+        );
+        return;
+      }
+
+      if (created?.result_status === "pin_locked") {
+        showMessage(
+          role,
+          "Transaction PIN is locked. Please wait 15 minutes before trying again.",
+          true
+        );
+        return;
+      }
+
+      if (created?.result_status === "pin_not_set") {
+        showMessage(
+          role,
+          "Please create your Transaction PIN before making purchases.",
+          true
+        );
+        return;
+      }
 
       if (!created || !created.result_transaction_id) {
         throw new Error(
@@ -8068,3 +8165,239 @@ document
   ?.addEventListener("click", function () {
     createTransactionPin("agent");
   });
+
+// =====================================
+// LOAD CUSTOMER AND AGENT PIN STATUS
+// =====================================
+
+async function loadTransactionPinStatus(role) {
+
+  const isCustomer = role === "customer";
+
+  const section = document.getElementById(
+    isCustomer
+      ? "customerTransactionPinSection"
+      : "agentTransactionPinSection"
+  );
+
+  const message = document.getElementById(
+    isCustomer
+      ? "customerTransactionPinMessage"
+      : "agentTransactionPinMessage"
+  );
+
+  const button = document.getElementById(
+    isCustomer
+      ? "customerCreateTransactionPinButton"
+      : "agentCreateTransactionPinButton"
+  );
+
+  if (!section || !message) return;
+
+  try {
+
+    const { data, error } = await supabaseClient.rpc(
+      "get_transaction_pin_status"
+    );
+
+    if (error) throw error;
+
+    if (!data || data.success !== true) {
+      throw new Error("Unable to verify PIN status.");
+    }
+
+    if (data.has_pin === true) {
+
+      section.querySelector(".data-purchase-form").style.display = "none";
+
+      message.style.color = "#087B5B";
+      message.textContent = "Your Transaction PIN is Active.";
+
+      if (button) {
+        button.disabled = true;
+      }
+
+    } else {
+
+      section.querySelector(".data-purchase-form").style.display = "block";
+
+      message.style.color = "#DC2626";
+      message.textContent =
+        "Please create your Transaction PIN before making purchases.";
+
+    }
+
+  } catch (error) {
+
+    console.error("PIN status error:", error);
+
+    message.style.color = "#DC2626";
+    message.textContent =
+      "Unable to check Transaction PIN status. Please refresh and try again.";
+
+  }
+}
+
+// =====================================
+// SECURE TRANSACTION PIN INPUT
+// =====================================
+
+function requestTransactionPin(role) {
+
+  return new Promise(function (resolve) {
+
+    const overlay = document.createElement("div");
+
+    overlay.style.cssText = `
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.75);
+      z-index: 99999;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    `;
+
+    const panel = document.createElement("div");
+
+    panel.style.cssText = `
+      background: #071B3A;
+      width: 100%;
+      max-width: 380px;
+      padding: 25px;
+      border-radius: 14px;
+      color: white;
+      box-sizing: border-box;
+    `;
+
+    panel.innerHTML = `
+      <h3 style="margin-top:0;color:white;">
+        Confirm Transaction PIN
+      </h3>
+
+      <p style="color:#D1D5DB;">
+        Enter your 4-digit Transaction PIN to continue.
+      </p>
+
+      <input
+        type="password"
+        id="secureTransactionPinInput"
+        inputmode="numeric"
+        maxlength="4"
+        autocomplete="off"
+        placeholder="Enter 4-digit PIN"
+        style="
+          width:100%;
+          box-sizing:border-box;
+          padding:14px;
+          border-radius:8px;
+          border:1px solid #10B981;
+          font-size:20px;
+          letter-spacing:8px;
+          text-align:center;
+          margin-bottom:15px;
+        "
+      >
+
+      <p
+        id="secureTransactionPinError"
+        style="color:#FCA5A5;font-size:13px;"
+      ></p>
+
+      <button
+        type="button"
+        id="secureTransactionPinSubmit"
+        style="
+          width:100%;
+          padding:13px;
+          background:#10B981;
+          color:white;
+          border:0;
+          border-radius:8px;
+          font-weight:bold;
+        "
+      >
+        Verify PIN
+      </button>
+
+      <button
+        type="button"
+        id="secureTransactionPinCancel"
+        style="
+          width:100%;
+          padding:12px;
+          margin-top:10px;
+          background:#334155;
+          color:white;
+          border:0;
+          border-radius:8px;
+        "
+      >
+        Cancel
+      </button>
+    `;
+
+    overlay.appendChild(panel);
+    document.body.appendChild(overlay);
+
+    const input = panel.querySelector(
+      "#secureTransactionPinInput"
+    );
+
+    const errorMessage = panel.querySelector(
+      "#secureTransactionPinError"
+    );
+
+    const submitButton = panel.querySelector(
+      "#secureTransactionPinSubmit"
+    );
+
+    let finished = false;
+
+    function close(value) {
+      if (finished) return;
+
+      finished = true;
+      overlay.remove();
+      resolve(value);
+    }
+
+    submitButton.addEventListener("click", function () {
+
+      const pin = input.value;
+
+      if (!/^[0-9]{4}$/.test(pin)) {
+        errorMessage.textContent =
+          "Please enter exactly 4 digits.";
+        return;
+      }
+
+      close(pin);
+    });
+
+    panel.querySelector(
+      "#secureTransactionPinCancel"
+    ).addEventListener("click", function () {
+      close(null);
+    });
+
+    input.addEventListener("input", function () {
+      input.value = input.value.replace(/[^0-9]/g, "").slice(0, 4);
+      errorMessage.textContent = "";
+    });
+
+    input.addEventListener("keydown", function (event) {
+      if (event.key === "Enter") {
+        submitButton.click();
+      }
+
+      if (event.key === "Escape") {
+        close(null);
+      }
+    });
+
+    input.focus();
+
+  });
+}

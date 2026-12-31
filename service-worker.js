@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "al-ilyas-vtu-v3";
+const CACHE_NAME = "al-ilyas-vtu-v4";
 
 const APP_FILES = [
   "./",

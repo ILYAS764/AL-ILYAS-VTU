@@ -8122,24 +8122,19 @@ async function createTransactionPin(role) {
     throw new Error(
       data?.message || "Unable to create Transaction PIN."
     );
-
+    
   } catch (error) {
 
     console.error("Transaction PIN creation error:", error);
 
-    const errorText = (error.message || "").toLowerCase();
+    message.textContent =
+      error.message ||
+      error.details ||
+      error.hint ||
+      "Unknown Supabase error.";
 
-    if (
-      errorText.includes("already") ||
-      errorText.includes("exists")
-    ) {
-      message.textContent =
-        "A Transaction PIN already exists for this account.";
-    } else {
-      message.textContent =
-        "Unable to create your Transaction PIN. Please try again.";
-    }
-
+  } finally {
+    
   } finally {
 
     if (button.textContent !== "PIN Created") {

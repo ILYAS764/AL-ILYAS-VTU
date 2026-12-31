@@ -4164,10 +4164,10 @@ async function recoverUnsentAirtimePurchase() {
       pendingReference = transactionReference;
       updateButtons();
 
-      showMessage(
-        role,
-        "Wallet transaction created. Sending to Paybeta Sandbox..."
-      );
+    showMessage(
+  role,
+  "Your Airtime purchase is being processed. Please wait..."
+);
 
       // STEP 2: Send to Paybeta Edge Function.
       const { data: providerResult, error: providerError } =
@@ -4196,23 +4196,18 @@ async function recoverUnsentAirtimePurchase() {
       const status = String(
         providerResult?.status || ""
       ).toLowerCase();
-
+      
 if (status === "successful" || status === "success") {
   showMessage(
     role,
-    "Airtime purchase successful! Reference: " +
+    "Airtime Purchase Successful! " +
+    money(amount) +
+    " airtime has been sent to " +
+    phone +
+    ". Reference: " +
     transactionReference
   );
-
-  // Close the purchase form after successful purchase.
-  const purchaseBox = role === "agent"
-    ? agentBox
-    : customerBox;
-
-  if (purchaseBox) {
-    purchaseBox.style.display = "none";
-  }
-
+  
       } else if (status === "failed" || status === "failure") {
         showMessage(
           role,

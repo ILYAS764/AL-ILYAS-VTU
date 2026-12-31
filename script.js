@@ -4350,59 +4350,6 @@ document.querySelectorAll(
   });
 });
 
-const testConnectionButton = document.getElementById(
-  "testAirtimeConnection"
-);
-
-if (testConnectionButton) {
-  testConnectionButton.addEventListener("click", async function () {
-    testConnectionButton.disabled = true;
-    testConnectionButton.textContent = "Testing...";
-
-    try {
-      const { data, error } =
-        await supabaseClient.functions.invoke(
-          "airtime-connection-test",
-          {
-            body: {
-              test: true
-            }
-          }
-        );
-
-      if (error) {
-        console.error("CONNECTION TEST ERROR:", error);
-
-        alert(
-          "CONNECTION FAILED:\n" + error.message
-        );
-        return;
-      }
-
-      console.log("CONNECTION TEST RESULT:", data);
-
-      alert(
-        "SUCCESS!\n" +
-        data.message +
-        "\nFunction: " + data.function
-      );
-
-    } catch (error) {
-      console.error("TEST ERROR:", error);
-
-      alert(
-        "TEST FAILED:\n" +
-        (error.message || String(error))
-      );
-
-    } finally {
-      testConnectionButton.disabled = false;
-      testConnectionButton.textContent =
-        "Test Supabase Connection";
-    }
-  });
-}
-
 // =====================================
 // REAL NOTIFICATIONS AND PROFILE SETTINGS
 // CUSTOMER, AGENT AND ADMIN

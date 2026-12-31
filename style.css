@@ -5094,3 +5094,14 @@ body.logged-in .public-only {
     background: #10233F;
   }
 }
+
+/* AL-ILYAS VTU LOGO IMAGE */
+
+.logo-icon {
+  width: 45px;
+  height: 45px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  border-radius: 8px;
+}

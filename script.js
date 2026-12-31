@@ -7986,25 +7986,23 @@ if (document.readyState === "loading") {
 
 }
 
+
 // =====================================
 // AL-ILYAS VTU OFFLINE NOTICE
 // =====================================
 
-(function () {
+window.addEventListener("load", function () {
   const offlineNotice = document.getElementById("offlineNotice");
 
   if (!offlineNotice) return;
 
   function updateOnlineStatus() {
-    if (navigator.onLine) {
-      offlineNotice.style.display = "none";
-    } else {
-      offlineNotice.style.display = "block";
-    }
+    offlineNotice.style.display =
+      navigator.onLine ? "none" : "block";
   }
 
   window.addEventListener("online", updateOnlineStatus);
   window.addEventListener("offline", updateOnlineStatus);
 
   updateOnlineStatus();
-})();
+});

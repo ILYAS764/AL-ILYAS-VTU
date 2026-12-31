@@ -1,8 +1,9 @@
 
-const CACHE_NAME = "al-ilyas-vtu-v1";
+const CACHE_NAME = "al-ilyas-vtu-v2";
 
 const APP_FILES = [
   "./",
+  "./index.html",
   "./style.css",
   "./script.js",
   "./manifest.json",
@@ -30,33 +31,49 @@ self.addEventListener("activate", event => {
           .filter(key => key !== CACHE_NAME)
           .map(key => caches.delete(key))
       );
-    })
+    }).then(() => self.clients.claim())
   );
-
-  self.clients.claim();
 });
 
 // FETCH
 self.addEventListener("fetch", event => {
   const request = event.request;
+
+  if (request.method !== "GET") return;
+
   const url = new URL(request.url);
 
-  // Never cache Supabase or external requests
-  if (url.origin !== self.location.origin) {
-    return;
-  }
+  // Do not cache external services such as Supabase
+  if (url.origin !== self.location.origin) return;
 
-  // Network first for website pages
+  // Homepage navigation
   if (request.mode === "navigate") {
     event.respondWith(
-      fetch(request).catch(() => {
-        return caches.match("./");
+      fetch(request).catch(async () => {
+        const cachedPage = await caches.match(request);
+
+        if (cachedPage) return cachedPage;
+
+        const cachedHome = await caches.match("./");
+
+        if (cachedHome) return cachedHome;
+
+        return new Response(
+          "AL-ILYAS VTU is offline. Please connect to the internet.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain; charset=utf-8"
+            }
+          }
+        );
       })
     );
+
     return;
   }
 
-  // Cache first for local static files
+  // Local files: cache first
   event.respondWith(
     caches.match(request).then(cached => {
       return cached || fetch(request);

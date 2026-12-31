@@ -3,10 +3,12 @@ const CACHE_NAME = "al-ilyas-vtu-v1";
 
 const APP_FILES = [
   "./",
+  "./index.html",
   "./style.css",
+  "./script.js",
   "./manifest.json",
- "./icon-192.png",
-"./icon-512.png"
+  "./icon-192.png",
+  "./icon-512.png"
 ];
 
 // INSTALL

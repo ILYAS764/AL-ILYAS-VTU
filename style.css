@@ -2119,9 +2119,8 @@ textarea {
 
 }
 
-
 /* =========================================
-   AL-ILYAS PROFESSIONAL WALLET FUNDING FORM
+   AL-ILYAS PREMIUM WALLET FUNDING FORM
 ========================================= */
 
 #customerFundWalletForm {
@@ -2130,10 +2129,10 @@ textarea {
   max-width: 650px;
   margin: 25px auto;
   padding: 28px;
-  background: #FFFFFF;
-  border: 1px solid #E2E8F0;
+  background: linear-gradient(145deg, #071B3A, #102F52);
+  border: 1px solid rgba(16, 185, 129, 0.35);
   border-radius: 18px;
-  box-shadow: 0 15px 40px rgba(7, 27, 58, 0.09);
+  box-shadow: 0 15px 40px rgba(7, 27, 58, 0.22);
   overflow: hidden;
   animation: fundingFormOpen 0.35s ease;
 }
@@ -2154,20 +2153,20 @@ textarea {
 #customerFundWalletForm .dashboard-heading {
   margin: 0 0 25px;
   padding: 0 0 20px;
-  border-bottom: 1px solid #E8EDF3;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
   justify-content: flex-start;
   align-items: center;
 }
 
 #customerFundWalletForm .dashboard-heading h3 {
-  color: #071B3A;
+  color: #FFFFFF;
   font-size: 23px;
   font-weight: 800;
   margin-bottom: 6px;
 }
 
 #customerFundWalletForm .dashboard-heading p {
-  color: #718096;
+  color: #C5D5E8;
   font-size: 13px;
   line-height: 1.6;
 }
@@ -2182,7 +2181,7 @@ textarea {
 
 #customerFundWalletForm .data-purchase-form label {
   display: block;
-  color: #071B3A;
+  color: #FFFFFF;
   font-size: 13px;
   font-weight: 700;
   margin-top: 7px;
@@ -2194,10 +2193,10 @@ textarea {
   width: 100%;
   min-height: 52px;
   padding: 14px 16px;
-  border: 1px solid #DCE4ED;
+  border: 1px solid #45617F;
   border-radius: 10px;
-  background: #F8FAFC;
-  color: #243247;
+  background: #102B49;
+  color: #FFFFFF;
   font-family: inherit;
   font-size: 14px;
   outline: none;
@@ -2205,13 +2204,18 @@ textarea {
 }
 
 #customerFundWalletForm .data-purchase-form input::placeholder {
-  color: #9AA7B7;
+  color: #A9BCD1;
 }
 
 #customerFundWalletForm .data-purchase-form input:focus {
-  background: #FFFFFF;
+  background: #153657;
   border-color: #10B981;
-  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.10);
+  box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+}
+
+#customerFundWalletForm .data-purchase-form input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
 }
 
 /* SUBMIT BUTTON */
@@ -2223,18 +2227,18 @@ textarea {
   padding: 14px 18px;
   border: none;
   border-radius: 10px;
-  background: linear-gradient(120deg, #071B3A, #153D6D);
-  color: #FFFFFF;
+  background: linear-gradient(120deg, #10B981, #34D399);
+  color: #071B3A;
   font-family: inherit;
   font-size: 14px;
   font-weight: 800;
   cursor: pointer;
-  box-shadow: 0 7px 18px rgba(7, 27, 58, 0.15);
+  box-shadow: 0 7px 18px rgba(16, 185, 129, 0.20);
   transition: 0.25s ease;
 }
 
 #customerSubmitFundingButton:hover {
-  background: #10B981;
+  background: #FFFFFF;
   color: #071B3A;
   transform: translateY(-2px);
 }
@@ -2251,10 +2255,10 @@ textarea {
   width: 100%;
   min-height: 47px;
   padding: 12px;
-  border: 1px solid #DCE4ED;
+  border: 1px solid #45617F;
   border-radius: 10px;
-  background: #F4F7FB;
-  color: #526176;
+  background: #193957;
+  color: #FFFFFF;
   font-family: inherit;
   font-size: 13px;
   font-weight: 700;
@@ -2263,8 +2267,8 @@ textarea {
 }
 
 #customerCloseFundingButton:hover {
-  background: #E8EDF3;
-  color: #071B3A;
+  background: #294D70;
+  color: #FFFFFF;
 }
 
 /* STATUS MESSAGE */
@@ -2272,10 +2276,10 @@ textarea {
 #customerFundingMessage {
   padding: 10px 12px;
   border-radius: 8px;
-  color: #087B5B;
-  background: #EAF8F2;
+  color: #064E3B;
+  background: #D1FAE5;
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.6;
   text-align: center;
 }

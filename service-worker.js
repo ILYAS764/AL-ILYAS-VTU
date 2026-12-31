@@ -18,8 +18,6 @@ self.addEventListener("install", event => {
       return cache.addAll(APP_FILES);
     })
   );
-
-  self.skipWaiting();
 });
 
 // ACTIVATE

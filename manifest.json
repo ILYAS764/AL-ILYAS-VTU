@@ -1,9 +1,9 @@
 
 {
   "id": "./",
-  "name": "AL-ILYAS DIGITAL SERVICES",
+  "name": "AL-ILYAS VTU",
   "short_name": "AL-ILYAS",
-  "description": "Fast and reliable digital payments in Nigeria.",
+  "description": "Smart Payments. Fast Connections. Reliable VTU Services in Nigeria.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
@@ -12,7 +12,7 @@
   "theme_color": "#071B3A",
   "icons": [
     {
-    "src": "./icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"

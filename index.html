@@ -538,7 +538,8 @@
 
   </div>
   
-  <!-- CUSTOMER TRANSACTION PIN SETTINGS -->
+ 
+<!-- CUSTOMER TRANSACTION PIN SETTINGS -->
 
 <div class="data-purchase-box" id="customerTransactionPinSection">
 
@@ -549,7 +550,8 @@
     </div>
   </div>
 
-  <div class="data-purchase-form">
+  <!-- CREATE PIN -->
+  <div class="data-purchase-form" id="customerCreatePinForm">
 
     <label for="customerTransactionPin">
       Create 4-Digit Transaction PIN
@@ -586,16 +588,131 @@
       Create Transaction PIN
     </button>
 
-    <p
-      id="customerTransactionPinMessage"
-      aria-live="polite"
-    ></p>
+  </div>
+
+  <!-- PIN STATUS -->
+  <p id="customerTransactionPinMessage" aria-live="polite"></p>
+
+  <!-- CHANGE PIN -->
+  <div class="data-purchase-form"
+       id="customerChangePinForm"
+       style="display:none;">
+
+    <h4>Change Transaction PIN</h4>
+
+    <label for="customerCurrentTransactionPin">
+      Current Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="customerCurrentTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="off"
+      placeholder="Enter current PIN"
+    >
+
+    <label for="customerNewTransactionPin">
+      New Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="customerNewTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="new-password"
+      placeholder="Enter new 4-digit PIN"
+    >
+
+    <label for="customerConfirmNewTransactionPin">
+      Confirm New Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="customerConfirmNewTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="new-password"
+      placeholder="Confirm new PIN"
+    >
+
+    <button
+      type="button"
+      id="customerChangeTransactionPinButton"
+    >
+      Change Transaction PIN
+    </button>
+
+    <p id="customerChangePinMessage" aria-live="polite"></p>
+
+  </div>
+
+  <!-- FORGOT PIN -->
+  <div class="data-purchase-form"
+       id="customerForgotPinForm"
+       style="display:none;">
+
+    <h4>Forgot Transaction PIN?</h4>
+
+    <p>
+      Verify your account with your login password to reset your PIN.
+    </p>
+
+    <label for="customerForgotPinPassword">
+      Login Password
+    </label>
+
+    <input
+      type="password"
+      id="customerForgotPinPassword"
+      autocomplete="current-password"
+      placeholder="Enter your login password"
+    >
+
+    <label for="customerForgotNewPin">
+      New Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="customerForgotNewPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="new-password"
+      placeholder="Enter new 4-digit PIN"
+    >
+
+    <label for="customerForgotConfirmPin">
+      Confirm New Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="customerForgotConfirmPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="new-password"
+      placeholder="Confirm new PIN"
+    >
+
+    <button
+      type="button"
+      id="customerForgotTransactionPinButton"
+    >
+      Reset Transaction PIN
+    </button>
+
+    <p id="customerForgotPinMessage" aria-live="polite"></p>
 
   </div>
 
 </div>
 
 <!-- END CUSTOMER TRANSACTION PIN SETTINGS -->
+
 </section>
 <!-- END CUSTOMER DASHBOARD -->
  
@@ -823,7 +940,8 @@
   </button>
 </div>
     
-   <!-- AGENT TRANSACTION PIN SETTINGS -->
+
+<!-- AGENT TRANSACTION PIN SETTINGS -->
 
 <div class="data-purchase-box" id="agentTransactionPinSection">
 
@@ -834,7 +952,8 @@
     </div>
   </div>
 
-  <div class="data-purchase-form">
+  <!-- CREATE PIN -->
+  <div class="data-purchase-form" id="agentCreatePinForm">
 
     <label for="agentTransactionPin">
       Create 4-Digit Transaction PIN
@@ -871,17 +990,131 @@
       Create Transaction PIN
     </button>
 
-    <p
-      id="agentTransactionPinMessage"
-      aria-live="polite"
-    ></p>
+  </div>
+
+  <!-- PIN STATUS -->
+  <p id="agentTransactionPinMessage" aria-live="polite"></p>
+
+  <!-- CHANGE PIN -->
+  <div class="data-purchase-form"
+       id="agentChangePinForm"
+       style="display:none;">
+
+    <h4>Change Transaction PIN</h4>
+
+    <label for="agentCurrentTransactionPin">
+      Current Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="agentCurrentTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="off"
+      placeholder="Enter current PIN"
+    >
+
+    <label for="agentNewTransactionPin">
+      New Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="agentNewTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="new-password"
+      placeholder="Enter new 4-digit PIN"
+    >
+
+    <label for="agentConfirmNewTransactionPin">
+      Confirm New Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="agentConfirmNewTransactionPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="new-password"
+      placeholder="Confirm new PIN"
+    >
+
+    <button
+      type="button"
+      id="agentChangeTransactionPinButton"
+    >
+      Change Transaction PIN
+    </button>
+
+    <p id="agentChangePinMessage" aria-live="polite"></p>
+
+  </div>
+
+  <!-- FORGOT PIN -->
+  <div class="data-purchase-form"
+       id="agentForgotPinForm"
+       style="display:none;">
+
+    <h4>Forgot Transaction PIN?</h4>
+
+    <p>
+      Verify your account with your login password to reset your PIN.
+    </p>
+
+    <label for="agentForgotPinPassword">
+      Login Password
+    </label>
+
+    <input
+      type="password"
+      id="agentForgotPinPassword"
+      autocomplete="current-password"
+      placeholder="Enter your login password"
+    >
+
+    <label for="agentForgotNewPin">
+      New Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="agentForgotNewPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="new-password"
+      placeholder="Enter new 4-digit PIN"
+    >
+
+    <label for="agentForgotConfirmPin">
+      Confirm New Transaction PIN
+    </label>
+
+    <input
+      type="password"
+      id="agentForgotConfirmPin"
+      inputmode="numeric"
+      maxlength="4"
+      autocomplete="new-password"
+      placeholder="Confirm new PIN"
+    >
+
+    <button
+      type="button"
+      id="agentForgotTransactionPinButton"
+    >
+      Reset Transaction PIN
+    </button>
+
+    <p id="agentForgotPinMessage" aria-live="polite"></p>
 
   </div>
 
 </div>
 
 <!-- END AGENT TRANSACTION PIN SETTINGS -->
-    
+   
 <p id="agentDashboardMessage" class="agent-dashboard-message" aria-live="polite"></p>
     <div id="agentNotificationsPanel" style="display:none;">
   <h3>My Notifications</h3>

@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "al-ilyas-vtu-v8";
+const CACHE_NAME = "al-ilyas-vtu-v9";
 
 const APP_FILES = [
   "./",
@@ -48,6 +48,7 @@ self.addEventListener("fetch", event => {
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request).catch(async () => {
+
         const cachedPage = await caches.match(request);
 
         if (cachedPage) return cachedPage;
@@ -79,10 +80,7 @@ self.addEventListener("fetch", event => {
   );
 });
 
-// =====================================
-// AL-ILYAS VTU APP UPDATE HANDLER
-// =====================================
-
+// APP UPDATE HANDLER
 self.addEventListener("message", event => {
   if (event.data === "SKIP_WAITING") {
     self.skipWaiting();

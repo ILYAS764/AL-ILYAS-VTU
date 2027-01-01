@@ -8163,26 +8163,44 @@ document
 async function loadTransactionPinStatus(role) {
 
   const isCustomer = role === "customer";
+  const prefix = isCustomer ? "customer" : "agent";
 
   const section = document.getElementById(
-    isCustomer
-      ? "customerTransactionPinSection"
-      : "agentTransactionPinSection"
+    prefix + "TransactionPinSection"
   );
 
   const message = document.getElementById(
-    isCustomer
-      ? "customerTransactionPinMessage"
-      : "agentTransactionPinMessage"
+    prefix + "TransactionPinMessage"
+  );
+
+  const createForm = document.getElementById(
+    prefix + "CreatePinForm"
+  );
+
+  const changeForm = document.getElementById(
+    prefix + "ChangePinForm"
+  );
+
+  const forgotForm = document.getElementById(
+    prefix + "ForgotPinForm"
   );
 
   const button = document.getElementById(
-    isCustomer
-      ? "customerCreateTransactionPinButton"
-      : "agentCreateTransactionPinButton"
+    prefix + "CreateTransactionPinButton"
   );
 
-  if (!section || !message) return;
+  if (!section || !message || !createForm) return;
+
+  // Hide existing PIN management forms until status is verified.
+  createForm.style.display = "none";
+
+  if (changeForm) {
+    changeForm.style.display = "none";
+  }
+
+  if (forgotForm) {
+    forgotForm.style.display = "none";
+  }
 
   try {
 
@@ -8198,10 +8216,19 @@ async function loadTransactionPinStatus(role) {
 
     if (data.has_pin === true) {
 
-      section.querySelector(".data-purchase-form").style.display = "none";
+      createForm.style.display = "none";
+
+      if (changeForm) {
+        changeForm.style.display = "block";
+      }
+
+      if (forgotForm) {
+        forgotForm.style.display = "block";
+      }
 
       message.style.color = "#087B5B";
-      message.textContent = "Your Transaction PIN is Active.";
+      message.textContent =
+        "Your Transaction PIN is Active.";
 
       if (button) {
         button.disabled = true;
@@ -8209,11 +8236,23 @@ async function loadTransactionPinStatus(role) {
 
     } else {
 
-      section.querySelector(".data-purchase-form").style.display = "block";
+      createForm.style.display = "block";
+
+      if (changeForm) {
+        changeForm.style.display = "none";
+      }
+
+      if (forgotForm) {
+        forgotForm.style.display = "none";
+      }
 
       message.style.color = "#DC2626";
       message.textContent =
         "Please create your Transaction PIN before making purchases.";
+
+      if (button) {
+        button.disabled = false;
+      }
 
     }
 
@@ -8221,12 +8260,300 @@ async function loadTransactionPinStatus(role) {
 
     console.error("PIN status error:", error);
 
+    createForm.style.display = "none";
+
+    if (changeForm) {
+      changeForm.style.display = "none";
+    }
+
+    if (forgotForm) {
+      forgotForm.style.display = "none";
+    }
+
     message.style.color = "#DC2626";
     message.textContent =
       "Unable to check Transaction PIN status. Please refresh and try again.";
 
   }
 }
+
+
+// =====================================
+// CHANGE CUSTOMER AND AGENT TRANSACTION PIN
+// =====================================
+
+async function changeTransactionPin(role) {
+
+  const prefix = role === "customer" ? "customer" : "agent";
+
+  const currentInput = document.getElementById(
+    prefix + "CurrentTransactionPin"
+  );
+
+  const newInput = document.getElementById(
+    prefix + "NewTransactionPin"
+  );
+
+  const confirmInput = document.getElementById(
+    prefix + "ConfirmNewTransactionPin"
+  );
+
+  const button = document.getElementById(
+    prefix + "ChangeTransactionPinButton"
+  );
+
+  const message = document.getElementById(
+    prefix + "ChangePinMessage"
+  );
+
+  if (
+    !currentInput ||
+    !newInput ||
+    !confirmInput ||
+    !button ||
+    !message
+  ) return;
+
+  const currentPin = currentInput.value.trim();
+  const newPin = newInput.value.trim();
+  const confirmPin = confirmInput.value.trim();
+
+  message.style.color = "#DC2626";
+
+  if (!/^[0-9]{4}$/.test(currentPin)) {
+    message.textContent = "Please enter your current 4-digit PIN.";
+    return;
+  }
+
+  if (!/^[0-9]{4}$/.test(newPin)) {
+    message.textContent = "New PIN must contain exactly 4 digits.";
+    return;
+  }
+
+  if (newPin !== confirmPin) {
+    message.textContent = "New Transaction PINs do not match.";
+    return;
+  }
+
+  if (currentPin === newPin) {
+    message.textContent = "New PIN must be different from your current PIN.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Changing PIN...";
+
+  try {
+
+    const { data, error } = await supabaseClient.rpc(
+      "change_transaction_pin",
+      {
+        p_current_pin: currentPin,
+        p_new_pin: newPin
+      }
+    );
+
+    if (error) throw error;
+
+    if (data && data.success === true) {
+
+      message.style.color = "#087B5B";
+      message.textContent =
+        "Your Transaction PIN has been changed successfully.";
+
+      currentInput.value = "";
+      newInput.value = "";
+      confirmInput.value = "";
+
+    } else {
+
+      const status = data?.status;
+
+      if (status === "pin_invalid") {
+        throw new Error("Your current Transaction PIN is incorrect.");
+      }
+
+      if (status === "pin_locked") {
+        throw new Error(
+          "Too many incorrect attempts. Please try again after 15 minutes."
+        );
+      }
+
+      if (status === "same_pin") {
+        throw new Error(
+          "New PIN must be different from your current PIN."
+        );
+      }
+
+      if (status === "pin_not_set") {
+        throw new Error("Please create a Transaction PIN first.");
+      }
+
+      throw new Error(
+        data?.message || "Unable to change Transaction PIN."
+      );
+    }
+
+  } catch (error) {
+
+    console.error("Change Transaction PIN error:", error);
+
+    message.style.color = "#DC2626";
+    message.textContent =
+      error.message || "Unable to change Transaction PIN. Please try again.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Change Transaction PIN";
+
+  }
+}
+
+
+// CUSTOMER CHANGE PIN BUTTON
+document
+  .getElementById("customerChangeTransactionPinButton")
+  ?.addEventListener("click", function () {
+    changeTransactionPin("customer");
+  });
+
+
+// AGENT CHANGE PIN BUTTON
+document
+  .getElementById("agentChangeTransactionPinButton")
+  ?.addEventListener("click", function () {
+    changeTransactionPin("agent");
+  });
+
+// =====================================
+// FORGOT / RESET CUSTOMER AND AGENT PIN
+// =====================================
+
+async function forgotTransactionPin(role) {
+
+  const prefix = role === "customer" ? "customer" : "agent";
+
+  const passwordInput = document.getElementById(
+    prefix + "ForgotPinPassword"
+  );
+
+  const newPinInput = document.getElementById(
+    prefix + "ForgotNewPin"
+  );
+
+  const confirmInput = document.getElementById(
+    prefix + "ForgotConfirmPin"
+  );
+
+  const button = document.getElementById(
+    prefix + "ForgotTransactionPinButton"
+  );
+
+  const message = document.getElementById(
+    prefix + "ForgotPinMessage"
+  );
+
+  if (
+    !passwordInput ||
+    !newPinInput ||
+    !confirmInput ||
+    !button ||
+    !message
+  ) return;
+
+  const password = passwordInput.value;
+  const newPin = newPinInput.value.trim();
+  const confirmPin = confirmInput.value.trim();
+
+  message.style.color = "#DC2626";
+
+  if (!password) {
+    message.textContent = "Please enter your login password.";
+    return;
+  }
+
+  if (!/^[0-9]{4}$/.test(newPin)) {
+    message.textContent = "New PIN must contain exactly 4 digits.";
+    return;
+  }
+
+  if (newPin !== confirmPin) {
+    message.textContent = "New Transaction PINs do not match.";
+    return;
+  }
+
+  button.disabled = true;
+  button.textContent = "Verifying account...";
+
+  try {
+
+    const { data, error } =
+      await supabaseClient.functions.invoke(
+        "reset-transaction-pin",
+        {
+          body: {
+            password: password,
+            new_pin: newPin
+          }
+        }
+      );
+
+    if (error) {
+      console.error("PIN reset function error:", error);
+      throw new Error(
+        data?.error || "Unable to reset Transaction PIN. Please try again."
+      );
+    }
+
+    if (!data || data.success !== true) {
+      throw new Error(
+        data?.error || "Unable to reset Transaction PIN."
+      );
+    }
+
+    message.style.color = "#087B5B";
+    message.textContent =
+      "Your Transaction PIN has been reset successfully.";
+
+    passwordInput.value = "";
+    newPinInput.value = "";
+    confirmInput.value = "";
+
+    // Refresh PIN status after successful reset.
+    await loadTransactionPinStatus(role);
+
+  } catch (error) {
+
+    console.error("Forgot Transaction PIN error:", error);
+
+    message.style.color = "#DC2626";
+    message.textContent =
+      error.message || "Unable to reset Transaction PIN. Please try again.";
+
+  } finally {
+
+    button.disabled = false;
+    button.textContent = "Reset Transaction PIN";
+
+  }
+}
+
+
+// CUSTOMER FORGOT PIN BUTTON
+document
+  .getElementById("customerForgotTransactionPinButton")
+  ?.addEventListener("click", function () {
+    forgotTransactionPin("customer");
+  });
+
+
+// AGENT FORGOT PIN BUTTON
+document
+  .getElementById("agentForgotTransactionPinButton")
+  ?.addEventListener("click", function () {
+    forgotTransactionPin("agent");
+  });
 
 // =====================================
 // SECURE TRANSACTION PIN INPUT

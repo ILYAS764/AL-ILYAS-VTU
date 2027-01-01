@@ -5109,3 +5109,175 @@ body.logged-in .public-only {
   flex-shrink: 0;
   border-radius: 8px;
 }
+
+/* =========================================
+   AL-ILYAS CUSTOMER & AGENT TRANSACTION PIN
+   PROFESSIONAL RESPONSIVE DESIGN
+========================================= */
+
+#customerTransactionPinSection,
+#agentTransactionPinSection {
+  width: 100%;
+  max-width: 700px;
+  margin: 28px auto;
+  padding: 25px;
+  background: #FFFFFF;
+  color: #071B3A;
+  border: 1px solid #E3EAF2;
+  border-radius: 16px;
+  box-shadow: 0 12px 32px rgba(7, 27, 58, 0.08);
+  box-sizing: border-box;
+}
+
+#customerTransactionPinSection *,
+#agentTransactionPinSection * {
+  box-sizing: border-box;
+}
+
+#customerTransactionPinSection .agent-heading,
+#agentTransactionPinSection .agent-heading {
+  margin-bottom: 20px;
+}
+
+#customerTransactionPinSection h3,
+#agentTransactionPinSection h3 {
+  color: #071B3A;
+  font-size: 21px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+#customerTransactionPinSection .agent-heading p,
+#agentTransactionPinSection .agent-heading p {
+  color: #64748B;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+/* CHANGE AND FORGOT PIN CARDS */
+
+#customerTransactionPinSection .data-purchase-form,
+#agentTransactionPinSection .data-purchase-form {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  width: 100%;
+  margin-top: 18px;
+  padding: 20px;
+  background: #F4F7FB;
+  border: 1px solid #E2E8F0;
+  border-radius: 12px;
+}
+
+/* FORM HEADINGS */
+
+#customerTransactionPinSection .data-purchase-form h4,
+#agentTransactionPinSection .data-purchase-form h4 {
+  color: #071B3A;
+  font-size: 17px;
+  font-weight: 800;
+  margin-bottom: 5px;
+}
+
+/* LABELS */
+
+#customerTransactionPinSection .data-purchase-form label,
+#agentTransactionPinSection .data-purchase-form label {
+  display: block;
+  width: 100%;
+  color: #334155;
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 5px;
+}
+
+/* INPUTS */
+
+#customerTransactionPinSection .data-purchase-form input,
+#agentTransactionPinSection .data-purchase-form input {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  padding: 13px 14px;
+  background: #FFFFFF;
+  color: #071B3A;
+  border: 1px solid #CBD5E1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  outline: none;
+}
+
+#customerTransactionPinSection .data-purchase-form input:focus,
+#agentTransactionPinSection .data-purchase-form input:focus {
+  border-color: #10B981;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.12);
+}
+
+/* BUTTONS */
+
+#customerTransactionPinSection .data-purchase-form button,
+#agentTransactionPinSection .data-purchase-form button {
+  display: block;
+  width: 100%;
+  min-height: 49px;
+  margin-top: 10px;
+  padding: 12px 16px;
+  background: #071B3A;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+#customerTransactionPinSection .data-purchase-form button:hover,
+#agentTransactionPinSection .data-purchase-form button:hover {
+  background: #10B981;
+  color: #071B3A;
+}
+
+#customerTransactionPinSection button:disabled,
+#agentTransactionPinSection button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* STATUS MESSAGES */
+
+#customerTransactionPinMessage,
+#agentTransactionPinMessage,
+#customerChangePinMessage,
+#agentChangePinMessage,
+#customerForgotPinMessage,
+#agentForgotPinMessage {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin-top: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 520px) {
+  #customerTransactionPinSection,
+  #agentTransactionPinSection {
+    padding: 18px 14px;
+    margin: 20px auto;
+    border-radius: 13px;
+  }
+
+  #customerTransactionPinSection .data-purchase-form,
+  #agentTransactionPinSection .data-purchase-form {
+    padding: 16px 13px;
+    gap: 9px;
+  }
+
+  #customerTransactionPinSection h3,
+  #agentTransactionPinSection h3 {
+    font-size: 19px;
+  }
+}

@@ -4222,7 +4222,7 @@ if (!transactionPin) {
       if (created?.result_status === "pin_locked") {
         showMessage(
           role,
-          "Too many incorrect attempts. Please try again after 15 minutes."
+          "Too many incorrect attempts. Please try again after 15 minutes.",
           true
         );
         return;

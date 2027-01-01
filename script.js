@@ -8123,18 +8123,15 @@ async function createTransactionPin(role) {
       data?.message || "Unable to create Transaction PIN."
     );
     
-  } catch (error) {
+ } catch (error) {
 
-    console.error("Transaction PIN creation error:", error);
+  console.error("Transaction PIN creation error:", error);
 
-    message.textContent =
-      error.message ||
-      error.details ||
-      error.hint ||
-      "Unknown Supabase error.";
+  message.textContent =
+    "Unable to create your Transaction PIN. Please try again.";
+
+} finally {
     
-  } finally {
-
     if (button.textContent !== "PIN Created") {
       button.disabled = false;
       button.textContent = "Create Transaction PIN";

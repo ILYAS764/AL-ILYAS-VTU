@@ -3344,14 +3344,14 @@ if (!transactionPin) {
         return;
       }
 
-      if (created?.result_status === "pin_locked") {
-        showDataMessage(
-          messageId,
-        "Too many incorrect attempts. Please try again after 15 minutes."
-          true
-        );
-        return;
-      }
+     if (created?.result_status === "pin_locked") {
+  showDataMessage(
+    messageId,
+    "Too many incorrect attempts. Please try again after 15 minutes.",
+    true
+  );
+  return;
+}
 
       if (created?.result_status === "pin_not_set") {
         showDataMessage(

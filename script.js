@@ -3347,7 +3347,7 @@ if (!transactionPin) {
       if (created?.result_status === "pin_locked") {
         showDataMessage(
           messageId,
-          "Transaction PIN is locked. Please wait 15 minutes before trying again.",
+        "Too many incorrect attempts. Please try again after 15 minutes."
           true
         );
         return;

@@ -2159,10 +2159,27 @@
   </div>  <div class="footer-bottom">
     <p>© <span id="year">2026</span> AL-ILYAS DIGITAL SERVICES. All Rights Reserved.</p>
   </div>
-</footer><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</footer>
+  
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="script.js"></script>
 
+<script>
+window.addEventListener("error", function(event) {
+  alert(
+    "AL-ILYAS JavaScript Error:\n" +
+    event.message +
+    "\nLine: " + event.lineno
+  );
+});
 
+window.addEventListener("unhandledrejection", function(event) {
+  alert(
+    "AL-ILYAS Promise Error:\n" +
+    (event.reason?.message || event.reason)
+  );
+});
+</script>
 <script>
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", async function () {
